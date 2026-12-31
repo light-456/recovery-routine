@@ -75,21 +75,15 @@ h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 900; line-height: 
 .hero { display: grid; align-items: center; background: var(--primary); color: #fff; padding: clamp(2.5rem, 6vw, 5rem) 0; }
 .hero :focus-visible { outline-color: #fff; }
 .hero__title { font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem); line-height: 1.12; }
-.hero__times { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.5rem, 1.5vw, 1.25rem); margin: clamp(2rem, 5vw, 3.5rem) 0 2rem; }
-/* 버튼 5개: 좁은 화면은 3개와 2개 두 줄, 넓은 화면은 한 줄 */
-.hero__times li { grid-column: span 2; }
-.hero__times li:nth-child(n + 4) { grid-column: span 3; }
-@media (min-width: 900px) {
-  .hero__times { grid-template-columns: repeat(5, 1fr); }
-  .hero__times li:nth-child(n) { grid-column: auto; }
-}
+.hero__times { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.5rem, 1.25vw, 1rem); margin: clamp(2rem, 5vw, 3.5rem) 0 2rem; }
+@media (min-width: 900px) { .hero__times { grid-template-columns: repeat(6, 1fr); } }
 .hero__times a {
-  display: block; padding: clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 2vw, 1.75rem);
-  font-size: clamp(1.125rem, 2vw, 1.75rem); font-weight: 700; text-decoration: none;
+  display: block; padding: clamp(0.75rem, 1.75vw, 1.25rem);
+  font-size: clamp(1.125rem, 1.75vw, 1.5rem); font-weight: 700; text-decoration: none;
   color: var(--text); background: var(--amber); border-radius: var(--radius); transition: background-color 0.2s;
 }
 .hero__times a:hover { background: var(--sand); }
-.hero__times strong { margin-right: 0.1em; font-size: clamp(2.25rem, 1rem + 6.6vw, 6rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.06em; }
+.hero__times strong { margin-right: 0.1em; font-size: clamp(2.25rem, 1.25rem + 5vw, 5.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.06em; }
 .hero__desc { max-width: 34em; margin-bottom: 2rem; font-size: 1.125rem; }
 
 /* 페이지 공통 */

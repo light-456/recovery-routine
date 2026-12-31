@@ -2,7 +2,7 @@
 export const CATEGORIES = ['호흡', '충전체조', '걷기', '마음 돌봄', '쉼']
 
 // 홈의 시간 버튼과 목록의 시간 필터가 함께 쓴다
-export const TIMES = [3, 5, 10, 15, 30]
+export const TIMES = [3, 5, 10, 15, 30, 60]
 export const LIMITS = { title: 40, summary: 80, minutesMax: 60, stepsMax: 12 }
 
 export const EMPTY_FORM = { title: '', category: '', minutes: '', summary: '', steps: '' }
