@@ -1,7 +1,8 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 
 // to 가 없으면 링크 없는 카드(등록 화면의 미리보기)로 쓴다
-export default function RoutineCard({ routine, to }) {
+function RoutineCard({ routine, to }) {
   const { title, category, minutes, summary } = routine
   return (
     <article className="card" data-category={category}>
@@ -14,3 +15,6 @@ export default function RoutineCard({ routine, to }) {
     </article>
   )
 }
+
+// 필터를 바꿔도 routine이 그대로인 카드는 다시 그리지 않는다
+export default memo(RoutineCard)
