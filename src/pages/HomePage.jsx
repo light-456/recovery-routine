@@ -3,7 +3,6 @@ import Button from '../components/Button.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { TIMES } from '../lib/routine.js'
 
-
 export default function HomePage() {
   usePageTitle('')
   return (

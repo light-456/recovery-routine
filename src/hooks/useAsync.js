@@ -18,6 +18,7 @@ export function useAsync(load) {
     return () => {
       ignore = true
     }
+    // load: 무엇을 불러올지, attempt: 몇 번째 시도인지. 둘 중 하나가 바뀔 때만 다시 요청한다
   }, [load, attempt])
 
   const reload = useCallback(() => setAttempt((n) => n + 1), [])
