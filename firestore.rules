@@ -11,7 +11,7 @@ service cloud.firestore {
     function isValid(data) {
       return data.keys().hasOnly(['title', 'category', 'minutes', 'summary', 'steps', 'ownerId', 'createdAt'])
         && data.title is string && data.title.size() > 0 && data.title.size() <= 40
-        && data.category in ['호흡', '스트레칭', '걷기', '마음 돌봄', '쉼']
+        && data.category in ['호흡', '충전체조', '걷기', '마음 돌봄', '쉼']
         && data.minutes is int && data.minutes >= 1 && data.minutes <= 60
         && data.summary is string && data.summary.size() <= 80
         && data.steps is list && data.steps.size() >= 1 && data.steps.size() <= 12

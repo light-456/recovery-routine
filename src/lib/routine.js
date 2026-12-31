@@ -1,5 +1,5 @@
 // 루틴 데이터의 모양과 규칙. 화면(React)과 상관없는 순수한 함수만 둔다.
-export const CATEGORIES = ['호흡', '스트레칭', '걷기', '마음 돌봄', '쉼']
+export const CATEGORIES = ['호흡', '충전체조', '걷기', '마음 돌봄', '쉼']
 
 export const LIMITS = { title: 40, summary: 80, minutesMax: 60, stepsMax: 12 }
 
