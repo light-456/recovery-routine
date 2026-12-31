@@ -1,6 +1,7 @@
 # 나만의 회복 루틴
 
 호흡, 충전체조, 걷기처럼 짧은 회복 루틴을 등록하고, 지금 낼 수 있는 시간에 맞춰 찾아보는 React 서비스입니다.
+사이트: https://recovery-routine-nu.vercel.app  
 만든 사람 소개: https://light-456.github.io/portfolio/
 
 ## 실행 방법
@@ -24,7 +25,7 @@ React 19, React Router 7, Vite, Firebase(Firestore, Authentication), 순수 CSS
 - [x] 1단계: 화면, 라우팅, 상태 관리
 - [x] 2단계: Firebase에 데이터 저장
 - [x] 3단계: 로그인, 보호 라우트
-- [ ] 4단계: Vercel 배포
+- [x] 4단계: Vercel 배포
 
 ## 라우트
 
