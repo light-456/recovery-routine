@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
+import { TIMES } from '../lib/routine.js'
 
-const TIMES = [3, 5, 10]
 
 export default function HomePage() {
   usePageTitle('')

@@ -6,10 +6,10 @@ import EmptyState from '../components/EmptyState.jsx'
 import RoutineList from '../components/RoutineList.jsx'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useRoutines } from '../hooks/useRoutines.js'
-import { CATEGORIES, filterRoutines } from '../lib/routine.js'
+import { CATEGORIES, TIMES, filterRoutines } from '../lib/routine.js'
 
 const CATEGORY_OPTIONS = [{ value: '', label: '전체' }, ...CATEGORIES.map((name) => ({ value: name, label: name }))]
-const TIME_OPTIONS = [{ value: '', label: '상관없음' }, ...['3', '5', '10'].map((n) => ({ value: n, label: `${n}분 이내` }))]
+const TIME_OPTIONS = [{ value: '', label: '상관없음' }, ...TIMES.map((n) => ({ value: String(n), label: `${n}분 이내` }))]
 
 export default function RoutineListPage() {
   usePageTitle('루틴 목록')
