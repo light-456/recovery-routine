@@ -9,6 +9,7 @@ import { useToast } from '../context/toast.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useRoutine } from '../hooks/useRoutines.js'
 import { useSubmit } from '../hooks/useSubmit.js'
+import { numberSteps } from '../lib/routine.js'
 import { deleteRoutine } from '../lib/routinesApi.js'
 
 export default function RoutineDetailPage() {
@@ -37,7 +38,9 @@ export default function RoutineDetailPage() {
               <h1>{routine.title}</h1>
               {routine.summary && <p className="detail__summary">{routine.summary}</p>}
               <ol className="steps">
-                {routine.steps.map((step, index) => <li key={index}>{step}</li>)}
+                {numberSteps(routine.steps).map(({ number, text }, index) => (
+                  <li key={index}><span className="steps__number">{number}</span><span>{text}</span></li>
+                ))}
               </ol>
               <div className="actions">
                 {user?.uid === routine.ownerId && (

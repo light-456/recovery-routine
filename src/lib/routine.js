@@ -55,3 +55,12 @@ export function filterRoutines(routines, { category, maxMinutes }) {
       (!category || routine.category === category) && (!maxMinutes || routine.minutes <= maxMinutes),
   )
 }
+
+// 순서에 번호를 직접 적었으면 그 번호를 쓰고(번호 없는 줄은 비움), 하나도 없으면 차례대로 붙인다
+export function numberSteps(steps) {
+  const typed = steps.map((step) => step.match(/^\s*(\d{1,2})[.)](?!\d)\s*(\S.*)$/s))
+  if (!typed.some(Boolean)) return steps.map((text, index) => ({ number: String(index + 1), text }))
+  return steps.map((step, index) =>
+    typed[index] ? { number: typed[index][1], text: typed[index][2] } : { number: '', text: step.trim() },
+  )
+}
