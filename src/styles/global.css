@@ -41,9 +41,10 @@ h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 900; line-height: 
 .header { border-bottom: 1px solid var(--border); }
 .header__inner { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; flex-wrap: wrap; min-height: 72px; padding-block: 0.75rem; }
 .header__logo { font-size: 1.25rem; font-weight: 900; letter-spacing: -0.03em; color: var(--primary); text-decoration: none; }
-.nav { display: flex; gap: 1.5rem; }
+.nav { display: flex; gap: clamp(1rem, 3vw, 1.5rem); }
 .nav a { padding: 0.4rem 0; text-decoration: none; border-bottom: 3px solid transparent; }
-.nav a:hover { color: var(--primary); }
+.nav__button { padding: 0.4rem 0; background: none; border: none; }
+.nav__button:hover, .nav a:hover { color: var(--primary); }
 .nav a.active { font-weight: 700; border-color: var(--primary); }
 .footer { padding: 2rem 0; background: var(--bg-alt); font-size: 0.9375rem; color: var(--muted); }
 .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
@@ -87,6 +88,9 @@ h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 900; line-height: 
 /* 페이지 공통 */
 .page { padding-block: clamp(2rem, 5vw, 4rem); }
 .page__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.page--narrow { max-width: 36rem; }
+.page__desc { margin: 0.75rem 0 2rem; color: var(--muted); }
+.page__switch { margin-top: 1.5rem; }
 .state { display: grid; justify-items: center; align-content: center; gap: 1rem; min-height: 20rem; padding: 2rem 1rem; text-align: center; color: var(--muted); }
 .state__title { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.03em; color: var(--text); }
 .spinner { width: 2.5rem; height: 2.5rem; border: 4px solid var(--sand); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; }

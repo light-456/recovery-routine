@@ -4,6 +4,7 @@ import AsyncView from '../components/AsyncView.jsx'
 import Button from '../components/Button.jsx'
 import ConfirmDialog from '../components/ConfirmDialog.jsx'
 import RoutineMissing from '../components/RoutineMissing.jsx'
+import { useAuth } from '../context/auth.js'
 import { useToast } from '../context/toast.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { useRoutine } from '../hooks/useRoutines.js'
@@ -14,6 +15,7 @@ export default function RoutineDetailPage() {
   const { id } = useParams()
   const { status, data, reload } = useRoutine(id)
   const [asking, setAsking] = useState(false)
+  const { user } = useAuth()
   const navigate = useNavigate()
   const showToast = useToast()
   usePageTitle(data?.title ?? '루틴')
@@ -38,8 +40,12 @@ export default function RoutineDetailPage() {
                 {routine.steps.map((step, index) => <li key={index}>{step}</li>)}
               </ol>
               <div className="actions">
-                <Button to={`/routines/${id}/edit`}>수정</Button>
-                <Button variant="outline" onClick={() => setAsking(true)}>삭제</Button>
+                {user?.uid === routine.ownerId && (
+                  <>
+                    <Button to={`/routines/${id}/edit`}>수정</Button>
+                    <Button variant="outline" onClick={() => setAsking(true)}>삭제</Button>
+                  </>
+                )}
                 <Button variant="text" to="/routines">목록으로</Button>
               </div>
             </div>
@@ -49,7 +55,7 @@ export default function RoutineDetailPage() {
               message={`‘${routine.title}’은(는) 삭제하면 되돌릴 수 없습니다.`}
               confirmLabel="삭제"
               pending={remove.pending}
-              error={remove.failed && '삭제하지 못했습니다. 다시 시도해 주세요.'}
+              error={remove.error && '삭제하지 못했습니다. 다시 시도해 주세요.'}
               onConfirm={remove.submit}
               onClose={() => setAsking(false)}
             />

@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// 누가 무엇을 할 수 있는지는 화면이 아니라 여기서 막는다
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(data) {
+      return request.auth != null && request.auth.uid == data.ownerId;
+    }
+
+    // src/lib/routine.js 의 검증과 같은 기준
+    function isValid(data) {
+      return data.keys().hasOnly(['title', 'category', 'minutes', 'summary', 'steps', 'ownerId', 'createdAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 40
+        && data.category in ['호흡', '스트레칭', '걷기', '마음 돌봄', '쉼']
+        && data.minutes is int && data.minutes >= 1 && data.minutes <= 60
+        && data.summary is string && data.summary.size() <= 80
+        && data.steps is list && data.steps.size() >= 1 && data.steps.size() <= 12
+        && data.steps.join('').size() <= 2400;
+    }
+
+    match /routines/{id} {
+      allow read: if true;
+      allow create: if isOwner(request.resource.data)
+        && isValid(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isOwner(resource.data)
+        && isValid(request.resource.data)
+        && request.resource.data.ownerId == resource.data.ownerId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(resource.data);
+    }
+  }
+}

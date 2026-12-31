@@ -13,7 +13,7 @@ export default function RoutineForm({ initial = EMPTY_FORM, submitLabel, cancelT
   const [form, setForm] = useState(initial)
   const [touched, setTouched] = useState({}) // 한 번 다녀간 칸만 에러를 보여 준다
   const formRef = useRef(null)
-  const { pending, failed, submit } = useSubmit(onSave)
+  const { pending, error, submit } = useSubmit(onSave)
 
   const errors = validateRoutine(form) // 입력값에서 계산되므로 따로 state로 두지 않는다
   const change = (name, value) => setForm((prev) => ({ ...prev, [name]: value }))
@@ -54,7 +54,7 @@ export default function RoutineForm({ initial = EMPTY_FORM, submitLabel, cancelT
         <Field label="한 줄 소개" {...field('summary')} />
         <Field label="따라 하는 순서" required as="textarea" rows={6} hint="한 줄에 한 가지씩 적어 주세요." {...field('steps')} />
 
-        {failed && <p className="form__failed" role="alert">저장하지 못했습니다. 적은 내용은 그대로 있으니 다시 눌러 주세요.</p>}
+        {error && <p className="form__failed" role="alert">저장하지 못했습니다. 적은 내용은 그대로 있으니 다시 눌러 주세요.</p>}
         <div className="actions">
           <Button type="submit" pending={pending} pendingText="저장하는 중">{submitLabel}</Button>
           <Button variant="text" to={cancelTo}>취소</Button>

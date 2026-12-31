@@ -1,11 +1,23 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useAuth } from '../context/auth.js'
+import { useToast } from '../context/toast.js'
+import { logOut } from '../lib/authApi.js'
 
 const PORTFOLIO_URL = 'https://light-456.github.io/portfolio/'
 
 // 모든 페이지의 공통 틀. <Outlet /> 자리에 주소에 맞는 페이지가 들어온다.
 export default function Layout() {
   const { pathname } = useLocation()
+  const { user, checking } = useAuth()
+  const showToast = useToast()
+
+  const handleLogOut = () =>
+    logOut().then(
+      () => showToast('로그아웃했습니다.'),
+      () => showToast('로그아웃하지 못했습니다. 다시 시도해 주세요.'),
+    )
+
   useEffect(() => {
     window.scrollTo(0, 0) // 페이지가 바뀌면 맨 위부터 보여 준다
   }, [pathname])
@@ -19,6 +31,9 @@ export default function Layout() {
           <nav className="nav" aria-label="주요 메뉴">
             <NavLink to="/routines" end>루틴 목록</NavLink>
             <NavLink to="/routines/new">루틴 등록</NavLink>
+            {!checking && (user
+              ? <button type="button" className="nav__button" onClick={handleLogOut}>로그아웃</button>
+              : <NavLink to="/login">로그인</NavLink>)}
           </nav>
         </div>
       </header>
