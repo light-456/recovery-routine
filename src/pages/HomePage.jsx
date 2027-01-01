@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button.jsx'
+import { useAuth } from '../context/auth.js'
 import { usePageTitle } from '../hooks/usePageTitle.js'
 import { TIMES } from '../lib/routine.js'
 
 export default function HomePage() {
   usePageTitle('')
+  const { user, checking } = useAuth()
   return (
     <section className="hero">
       <div className="container">
@@ -21,6 +23,8 @@ export default function HomePage() {
           <Button variant="invert" to="/routines">전체 루틴 보기</Button>
           <Button variant="invert-outline" to="/routines/new">루틴 등록하기</Button>
         </div>
+        {/* 로그인한 사람에게는 필요 없는 안내. 확인하는 동안에는 자리만 잡아 화면이 밀리지 않게 한다 */}
+        {!user && <p className={checking ? 'hero__note hero__note--waiting' : 'hero__note'}>둘러보기는 자유롭게, 등록은 로그인 후에</p>}
       </div>
     </section>
   )

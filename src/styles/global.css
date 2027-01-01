@@ -85,6 +85,8 @@ h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 900; line-height: 
 .hero__times a:hover { background: var(--sand); }
 .hero__times strong { margin-right: 0.1em; font-size: clamp(2.25rem, 1.25rem + 5vw, 5.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.06em; }
 .hero__desc { max-width: 34em; margin-bottom: 2rem; font-size: 1.125rem; }
+.hero__note { margin-top: 1rem; }
+.hero__note--waiting { visibility: hidden; }
 
 /* 페이지 공통 */
 .page { padding-block: clamp(2rem, 5vw, 4rem); }

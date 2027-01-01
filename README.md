@@ -5,6 +5,14 @@
 사이트: https://recovery-routine-nu.vercel.app  
 만든 사람 소개: https://light-456.github.io/portfolio/
 
+## 화면
+
+![홈: 지금 몇 분 쉴 수 있나요? 3분부터 60분까지 시간 버튼](docs/images/home.png)
+
+| 목록: 분류와 시간으로 고르기 | 등록: 목록에 보일 모습을 미리 보기 |
+| --- | --- |
+| ![루틴 카드가 나열된 목록 화면](docs/images/list.png) | ![입력 폼과 미리보기 카드가 나란히 있는 등록 화면](docs/images/form.png) |
+
 ## 실행 방법
 
 Node.js 22 이상이 필요합니다.
