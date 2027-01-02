@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/form.test.js",
+    "test:rules": "npx -y firebase-tools@14.27.0 emulators:exec --project demo-recovery-routine --only firestore \"node --test tests/rules.test.js\""
   },
   "dependencies": {
     "firebase": "^13.5.1",

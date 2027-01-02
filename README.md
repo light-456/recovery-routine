@@ -23,6 +23,8 @@ cp .env.example .env   # 만든 .env 에 Firebase 설정값을 채운다
 npm run dev      # http://localhost:5173
 npm run build    # 배포용 파일 만들기
 npm run lint     # 코드 검사
+npm test         # 폼 검증 시험
+npm run test:rules   # 폼 검증과 Firestore 규칙의 기준이 같은지 시험 (Java 21 이상 필요)
 ```
 
 ## 기술 스택
@@ -96,6 +98,12 @@ src/
 ## 쉽게 풀어 쓴 설명
 
 [1단계 화면과 상태](docs/1단계-해설.md), [2·3단계 저장과 로그인](docs/2-3단계-해설.md)
+
+## 입력 검증과 테스트
+
+같은 기준을 두 곳에서 검사합니다. 폼(`src/lib/routine.js`)은 저장하기 전에 무엇을 고쳐야 하는지 알려 주고, 규칙(`firestore.rules`)은 폼을 거치지 않은 요청까지 막습니다.
+
+두 기준이 어긋나면 폼은 통과했는데 저장만 실패합니다. 그래서 [tests/cases.js](tests/cases.js)의 같은 예시를 폼과 규칙에 모두 넣고, 결과가 다르면 시험이 실패하게 했습니다. 규칙 시험은 진짜 데이터가 아니라 내 컴퓨터의 가짜 Firestore(에뮬레이터)로 합니다.
 
 ## Firebase 설정
 

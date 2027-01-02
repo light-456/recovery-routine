@@ -7,15 +7,29 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == data.ownerId;
     }
 
-    // src/lib/routine.js 의 검증과 같은 기준
+    // 순서의 i번째 항목: 없거나, 비어 있지 않은 300자 이하의 글이어야 한다
+    function isStep(steps, i) {
+      return steps.size() <= i
+        || (steps[i] is string && steps[i].trim().size() > 0 && steps[i].size() <= 300);
+    }
+
+    // 규칙에는 반복문이 없어서 최대 개수(12개)만큼 하나씩 적는다
+    function areSteps(steps) {
+      return steps is list && steps.size() >= 1 && steps.size() <= 12
+        && isStep(steps, 0) && isStep(steps, 1) && isStep(steps, 2) && isStep(steps, 3)
+        && isStep(steps, 4) && isStep(steps, 5) && isStep(steps, 6) && isStep(steps, 7)
+        && isStep(steps, 8) && isStep(steps, 9) && isStep(steps, 10) && isStep(steps, 11)
+        && steps.join('').size() <= 2400;
+    }
+
+    // src/lib/routine.js 의 검증과 같은 기준. 두 곳이 같은지는 npm run test:rules 로 확인한다
     function isValid(data) {
       return data.keys().hasOnly(['title', 'category', 'minutes', 'summary', 'steps', 'ownerId', 'createdAt'])
-        && data.title is string && data.title.size() > 0 && data.title.size() <= 40
+        && data.title is string && data.title.trim().size() > 0 && data.title.size() <= 40
         && data.category in ['호흡', '충전체조', '걷기', '마음 돌봄', '쉼']
         && data.minutes is int && data.minutes >= 1 && data.minutes <= 60
         && data.summary is string && data.summary.size() <= 80
-        && data.steps is list && data.steps.size() >= 1 && data.steps.size() <= 12
-        && data.steps.join('').size() <= 2400;
+        && areSteps(data.steps);
     }
 
     match /routines/{id} {

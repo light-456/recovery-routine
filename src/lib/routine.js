@@ -3,7 +3,8 @@ export const CATEGORIES = ['호흡', '충전체조', '걷기', '마음 돌봄', 
 
 // 홈의 시간 버튼과 목록의 시간 필터가 함께 쓴다
 export const TIMES = [3, 5, 10, 15, 30, 60]
-export const LIMITS = { title: 40, summary: 80, minutesMax: 60, stepsMax: 12 }
+// 바꾸면 firestore.rules 도 함께 고치고 npm run test:rules 로 확인한다
+export const LIMITS = { title: 40, summary: 80, minutesMax: 60, stepsMax: 12, stepLength: 300, stepsLength: 2400 }
 
 export const EMPTY_FORM = { title: '', category: '', minutes: '', summary: '', steps: '' }
 
@@ -45,6 +46,12 @@ export function validateRoutine(form) {
 
   if (steps.length === 0) errors.steps = '따라 할 순서를 한 가지 이상 적어 주세요.'
   else if (steps.length > LIMITS.stepsMax) errors.steps = `순서는 ${LIMITS.stepsMax}개까지 쓸 수 있어요.`
+  else {
+    const long = steps.findIndex((step) => step.length > LIMITS.stepLength)
+    const total = steps.join('').length
+    if (long >= 0) errors.steps = `${long + 1}번째 줄이 ${steps[long].length}자예요. 한 줄에 ${LIMITS.stepLength}자까지 쓸 수 있어요.`
+    else if (total > LIMITS.stepsLength) errors.steps = `순서가 모두 ${total}자예요. 합해서 ${LIMITS.stepsLength}자까지 쓸 수 있어요.`
+  }
 
   return errors
 }
